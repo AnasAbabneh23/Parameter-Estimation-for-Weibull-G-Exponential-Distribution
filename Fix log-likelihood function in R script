@@ -1,0 +1,22 @@
+n=30
+ alpha <- 0.2
+ kappa <- 2.879
+ lambda <- 0.663
+    u <- runif(n,0,1)
+T=(log(1/(1-u))^(1/alpha))^(1/kappa)
+Y=T/(T+1)
+x=-log(1-Y)/(lambda)
+x
+
+library("maxLik")
+logLikFun <- function(param){
+alpha=param[1]
+kappa=param[2]
+lambda=param[3]
+   f1=alpha*kappa*lambda^(kappa)*x^(kappa-1)*exp(-(lambda*x)^(kappa))*(1-exp(-(lambda*x)^(kappa)))^(alpha-1) 
+ sum(f1,log=TRUE)
+   }
+mle <- maxLik(logLik = logLikFun, start = c(alpha=0.2,kappa=2.879,lambda=0.663),method = "BFGS")
+summary(mle)
+
+
